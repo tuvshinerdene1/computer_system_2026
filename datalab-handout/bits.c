@@ -215,8 +215,11 @@ int isTmax(int x) {
  */
 int allOddBits(int x) {
   int mask = 0xAA;
+  // mask = 0x000000AA
   mask = mask | (mask << 8);
+  // mask = 0x0000AAAA
   mask = mask | (mask << 16);
+  // mask = 0xAAAAAAAA
   return !((x & mask)^mask);
 }
 /* 
@@ -240,8 +243,16 @@ int negate(int x) {
  *   Rating: 3
  */
 int isAsciiDigit(int x) {
+  //ascii digit uud 0x30 - 0x39 iin hoorond baina.
+  // 0x3. esehiig shalgah
   int upper_three = !((x>>4)^3);
+
+  // suuliin 4 bit ni 9 uus hetrehgu esehiig shalgah
+  // x& 0xf -> suuliin 4 bit iig mask hiin awsnii dra 2tiin guitseeltiing argaar 
+  // esreg temdegtei bolgon 9 uus hasaad dra ni >>31 eer temdgiin bit iig awc baina.
   int lower_nine = !((9 + ~(x & 0xf) + 1)>>31);
+
+  // 2 nuhtsul iig dawhar hangaj baigaa esehiig shalgaj baina.
   return upper_three & lower_nine;
 }
 /* 
@@ -252,9 +263,15 @@ int isAsciiDigit(int x) {
  *   Rating: 3
  */
 int conditional(int x, int y, int z) {
+  //x!=0 bol !x = 0 ~(!x) = 0xffffffff
+  //x==0 bol !x = 1 ~(!x) = 0xfffffffe
   int mask = ~(!x);
+
   int not_mask;
+  // 0xffffffff + 1 = 0x00000000
+  // 0xfffffffe + 1 = 0xffffffff
   mask += 1;
+
   not_mask = ~mask;
   return (y & not_mask) | (z & mask);
 }
@@ -302,13 +319,13 @@ int isLessOrEqual(int x, int y) {
  *   Rating: 4 
  */
 int logicalNeg(int x) {
+  // arithmetic shift hiigdeh tul right shift hiihed temdgiin bit eer duurne.
   x = x | (x>>16);
   x = x | (x>>8);
   x = x | (x>>4);
   x = x | (x>>2);
   x = x | (x>>1);
   return ~x & 1;
-
 }
 /* howManyBits - return the minimum number of bits required to represent x in
  *             two's complement
@@ -323,9 +340,12 @@ int logicalNeg(int x) {
  *  Rating: 4
  */
 int howManyBits(int x) {
+  // x>= 0 : most significant 1 hurtelh bit uud bolon temdgiin "0" bit heregtei.
+  // x < 0 : most significant 0 hurtelh bit uud bolon temdgiin "1" bit heregtei.
   int sign, b16, b8, b4, b2, b1, b0;
 
   // x surug bol buh bit uudiig esreg bolgono.
+  // ingesneer zuwhun most significant 1 iig oloh shaardlagatai bolno.
   sign = x >> 31;
   x = (sign & ~x) | (~sign & x);
 

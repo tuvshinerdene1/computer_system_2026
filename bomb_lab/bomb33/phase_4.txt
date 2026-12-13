@@ -1,0 +1,49 @@
+tuvshinerdene@fedora:~/Documents/Uni/Software system fundementals /bomb_lab/bomb33$ objdump -d --disassemble=phase_4 bomb
+
+bomb:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000017d8 <phase_4>:
+    17d8:	f3 0f 1e fa          	endbr64
+    17dc:	48 83 ec 18          	sub    $0x18,%rsp
+    17e0:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+    17e7:	00 00 
+    17e9:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    17ee:	31 c0                	xor    %eax,%eax
+    17f0:	48 89 e1             	mov    %rsp,%rcx
+    17f3:	48 8d 54 24 04       	lea    0x4(%rsp),%rdx
+    17f8:	48 8d 35 0d 19 00 00 	lea    0x190d(%rip),%rsi        # 310c <_IO_stdin_used+0x10c>
+    17ff:	e8 1c fb ff ff       	call   1320 <__isoc99_sscanf@plt>
+    1804:	83 f8 02             	cmp    $0x2,%eax
+    1807:	75 0b                	jne    1814 <phase_4+0x3c>
+    1809:	8b 04 24             	mov    (%rsp),%eax
+    180c:	83 e8 02             	sub    $0x2,%eax
+    180f:	83 f8 02             	cmp    $0x2,%eax
+    1812:	76 05                	jbe    1819 <phase_4+0x41>
+    1814:	e8 0a 06 00 00       	call   1e23 <explode_bomb>
+    1819:	8b 34 24             	mov    (%rsp),%esi
+    181c:	bf 07 00 00 00       	mov    $0x7,%edi
+    1821:	e8 77 ff ff ff       	call   179d <func4>
+    1826:	39 44 24 04          	cmp    %eax,0x4(%rsp)
+    182a:	75 15                	jne    1841 <phase_4+0x69>
+    182c:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    1831:	64 48 2b 04 25 28 00 	sub    %fs:0x28,%rax
+    1838:	00 00 
+    183a:	75 0c                	jne    1848 <phase_4+0x70>
+    183c:	48 83 c4 18          	add    $0x18,%rsp
+    1840:	c3                   	ret
+    1841:	e8 dd 05 00 00       	call   1e23 <explode_bomb>
+    1846:	eb e4                	jmp    182c <phase_4+0x54>
+    1848:	e8 23 fa ff ff       	call   1270 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:
